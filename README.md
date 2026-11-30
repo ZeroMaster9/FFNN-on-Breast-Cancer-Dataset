@@ -11,13 +11,13 @@ A feedforward neural network (FFNN) built with TensorFlow/Keras that predicts wh
 
 ## Result
 
-Measured by running the notebook from top to bottom (Python 3.10, TensorFlow 2.21, scikit-learn 1.7, random seed 42): test accuracy **0.9532** on the 171 held-out rows, for both the first model and the bigger variant. Precision and recall are 0.97 and 0.95 for benign, 0.92 and 0.95 for malignant. The numbers move a little between runs and library versions. The notebook keeps its outputs, so you can see them without running it.
+Test accuracy is **0.9532** on the 171 held-out rows, for both the first model and the bigger variant (random seed 42, TensorFlow 2.21, scikit-learn 1.7). Precision and recall are 0.97 and 0.95 for benign, 0.92 and 0.95 for malignant. The numbers move a little between runs and library versions. The notebook keeps its outputs, so you can see them without running it.
 
-## What was fixed
+## Changes from the first version
 
-The earlier version scored about 0.45 to 0.47, which is chance level. Causes found in the notebook:
+The first version scored about 0.45 to 0.47, which is chance level. The causes:
 
-- Predictions used a threshold of 0.0001 instead of 0.5, so almost every tumor was labelled malignant. (Reproduced: accuracy then equals the share of malignant cases in the test set, 0.339.)
+- Predictions used a threshold of 0.0001 instead of 0.5, so almost every tumor was labelled malignant. With that threshold, accuracy equals the share of malignant cases in the test set, 0.339.
 - Only 5 of the 30 features were scaled, and the unscaled ones have very different ranges.
 - The `diagnosis` label was left in the input features (data leak).
 - The scaler was fitted on all rows before the split.
