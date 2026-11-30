@@ -40,4 +40,4 @@ Python 3.8 or later, Jupyter, and: `tensorflow`, `scikit-learn`, `pandas`, `nump
 
 ## License
 
-GPL-3.0. See `LICENSE`.
+MIT. See `LICENSE`.
